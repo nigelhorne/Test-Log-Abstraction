@@ -18,7 +18,7 @@ use warnings;
 
 use Test::Most;
 use Readonly;
-use Time::HiRes ();
+use List::Util ();
 use Scalar::Util ();
 
 use Test::Log::Abstraction;
@@ -38,6 +38,11 @@ Readonly::Scalar my $ZERO_FLOOD => 50_000;
 Readonly::Scalar my $SCALE => 10;	# the large input is this many times the small one
 Readonly::Scalar my $MAX_GROWTH => 30;	# linear work grows by about $SCALE, quadratic by $SCALE ** 2
 Readonly::Scalar my $TOO_QUICK => 1;	# seconds; a large run faster than this passes untimed
+# The clock behind times() ticks every 10ms on Linux and about 16ms on
+# Windows, so a quick small run can read as 0.  Taking it as at least this
+# keeps the ratio finite: a quadratic large run, at over $TOO_QUICK, still
+# shows a growth above $MAX_GROWTH
+Readonly::Scalar my $CLOCK_TICK => 0.02;	# seconds
 Readonly::Scalar my $FILE => $INC{'Test/Log/Abstraction.pm'};
 
 # The forms before the audit, kept here as the reference behaviour
@@ -77,21 +82,31 @@ sub all_matches {
 	return \@found;
 }
 
+# The CPU time this process has used, in seconds.  Unlike the wall clock,
+# it does not grow while the process waits for a busy machine
+sub cpu_seconds {
+	my ($user, $system) = times();
+
+	return $user + $system;
+}
+
 # Check that the time $code->($size) takes grows linearly with $size, by
 # timing it at $size / $SCALE and at $size.  Linear work at these sizes
 # takes milliseconds, so it passes under $TOO_QUICK; a quadratic regression
-# takes seconds at $size, and its growth gives it away on any machine
+# takes seconds at $size, and its growth gives it away on any machine.
+# It counts CPU time, so a loaded machine does not make linear work look
+# quadratic
 sub grows_linearly {
 	my ($name, $size, $code) = @_;
 
 	my $small = int($size / $SCALE);
 	my %taken;
 	foreach my $n ($small, $size) {
-		my $started = Time::HiRes::time();
+		my $started = cpu_seconds();
 		$code->($n);
-		$taken{$n} = Time::HiRes::time() - $started;
+		$taken{$n} = cpu_seconds() - $started;
 	}
-	my $growth = $taken{$size} / ($taken{$small} || 1e-6);
+	my $growth = $taken{$size} / List::Util::max($taken{$small}, $CLOCK_TICK);
 	ok(($taken{$size} < $TOO_QUICK) || ($growth < $MAX_GROWTH),
 		sprintf('%s: grows linearly (%.3fs for %d, %.3fs for %d)', $name, $taken{$small}, $small, $taken{$size}, $size));
 	return;

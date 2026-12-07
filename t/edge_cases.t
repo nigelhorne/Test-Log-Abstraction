@@ -24,6 +24,7 @@ use Errno qw(ENOSPC EIO EMFILE);
 use Cwd qw(getcwd);
 use File::Spec;
 use File::Temp qw(tempdir);
+use List::Util ();
 use Time::HiRes ();
 use Capture qw(capture_diag run_perl_script);
 
@@ -40,6 +41,11 @@ Readonly::Scalar my $BUDGET => 120;	# seconds before a hostile call is taken to 
 Readonly::Scalar my $SCALE => 10;	# the large input is this many times the small one
 Readonly::Scalar my $MAX_GROWTH => 30;	# linear work grows by about $SCALE, quadratic by $SCALE ** 2
 Readonly::Scalar my $TOO_QUICK => 1;	# seconds; a large run faster than this passes untimed
+# The clock behind times() ticks every 10ms on Linux and about 16ms on
+# Windows, so a quick small run can read as 0.  Taking it as at least this
+# keeps the ratio finite: a quadratic large run, at over $TOO_QUICK, still
+# shows a growth above $MAX_GROWTH
+Readonly::Scalar my $CLOCK_TICK => 0.02;	# seconds
 Readonly::Scalar my $RANDOM_BYTES => 256;
 Readonly::Scalar my $FD_SPARE => 32;	# descriptors left free above those already open
 Readonly::Scalar my $BIG_NUMBER => 1e30;	# finite, but too big for any integer format
@@ -127,23 +133,33 @@ sub within_budget {
 	return;
 }
 
+# The CPU time this process has used, in seconds.  Unlike the wall clock,
+# it does not grow while the process waits for a busy machine
+sub cpu_seconds {
+	my ($user, $system) = times();
+
+	return $user + $system;
+}
+
 # Check that the time $code->($size) takes grows linearly with $size.  A
 # fixed time limit fails on a slow machine (OpenBSD took over 5 seconds for
 # what takes 0.4 here) and passes a quadratic bug on a fast one; the ratio
 # between two sizes does neither.  The large run goes last, so the caller
 # can check what it left behind.  A large run under $TOO_QUICK passes
-# whatever the ratio: timings that short are mostly noise
+# whatever the ratio: timings that short are mostly noise.
+# It counts CPU time, not wall time: on a loaded machine a process can
+# wait far longer for its turn than it runs, and the wait is not the code's
 sub grows_linearly {
 	my ($name, $size, $code) = @_;
 
 	my $small = int($size / $SCALE);
 	my %taken;
 	foreach my $n ($small, $size) {
-		my $started = Time::HiRes::time();
+		my $started = cpu_seconds();
 		within_budget("$name ($n)", sub { $code->($n) });
-		$taken{$n} = Time::HiRes::time() - $started;
+		$taken{$n} = cpu_seconds() - $started;
 	}
-	my $growth = $taken{$size} / ($taken{$small} || 1e-6);
+	my $growth = $taken{$size} / List::Util::max($taken{$small}, $CLOCK_TICK);
 	ok(($taken{$size} < $TOO_QUICK) || ($growth < $MAX_GROWTH),
 		sprintf('%s: grows linearly (%.2fs for %d, %.2fs for %d)', $name, $taken{$small}, $small, $taken{$size}, $size));
 	return;

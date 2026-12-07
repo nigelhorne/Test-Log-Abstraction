@@ -17,6 +17,10 @@ requires 'strict';
 requires 'version';
 requires 'warnings';
 
+on 'configure' => sub {
+	requires 'ExtUtils::MakeMaker', '6.64';   # TEST_REQUIRES
+};
+
 on 'test' => sub {
 	requires 'B';
 	requires 'Config';
@@ -36,7 +40,7 @@ on 'test' => sub {
 	requires 'Test::Warnings';
 	requires 'Test::Without::Module';
 	requires 'Time::HiRes';
-	recommends 'Log::Abstraction', '0.41';
+	recommends 'Log::Abstraction', '0.42';
 };
 
 on 'develop' => sub {
