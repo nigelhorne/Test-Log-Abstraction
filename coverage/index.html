@@ -158,7 +158,7 @@
 
 <tbody>
 
-<tr class="high"><td><a href="blib-lib-Test-Log-Abstraction-pm.html" title="View coverage line by line" target="_blank">lib/Test/Log/Abstraction.pm</a> <a href="https://github.com/nigelhorne/Test-Log-Abstraction/blob/75e9f6def1ff13a3bf0a9af9871d9ad87f4ecc9e/lib/Test/Log/Abstraction.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="100.0,100.0,100.0,99.6,99.6,99.6,99.7,100.0,100.0,100.0"></canvas></td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td><span class="coverage-badge badge-good" title="Excellent coverage">100.0%</span></td><td class="neutral" title="Previous: 100.0%">&#9679; 0.0%</td></tr>
+<tr class="high"><td><a href="blib-lib-Test-Log-Abstraction-pm.html" title="View coverage line by line" target="_blank">lib/Test/Log/Abstraction.pm</a> <a href="https://github.com/nigelhorne/Test-Log-Abstraction/blob/07fb402bf2e41f0f1f4b77e245e8914c0bda0554/lib/Test/Log/Abstraction.pm" class="icon-link" title="View source on GitHub">&#128269;</a><canvas class="sparkline" width="80" height="20" data-points="100.0,100.0,99.6,99.6,99.6,99.7,100.0,100.0,100.0,100.0"></canvas></td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td><span class="coverage-badge badge-good" title="Excellent coverage">100.0%</span></td><td class="neutral" title="Previous: 100.0%">&#9679; 0.0%</td></tr>
 <tr class="summary-row nosort"><td colspan="2"><strong>Summary</strong></td><td colspan="2">1 files</td><td colspan="3">Avg: 100%, Low: 0</td></tr>
 <tr class="high nosort"><td><strong>Total</strong></td><td>100.0</td><td>100.0</td><td>100.0</td><td>100.0</td><td colspan="2"><strong>100.0</strong></td></tr>
 </tbody></table>
@@ -214,8 +214,9 @@ const dataPoints = [ { x: "2026-10-10T11:34:58-04:00", y: 100, delta: 0, url: "h
 { x: "2026-10-27T11:37:14-04:00", y: 99.7226074895978, delta: 0.1, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/c9d233011431f66767b4f131283847815337a78c", label: "2026-10-27T11:37:14-04:00", pointBackgroundColor: "green", comment: "Fix https://github.com/nigelhorne/Test-Log-Abstraction/issues/2" },
 { x: "2026-10-27T14:56:19-04:00", y: 100, delta: 0.3, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/587717cd6b071e21efdc26f3e3aebdc0d395e70b", label: "2026-10-27T14:56:19-04:00", pointBackgroundColor: "green", comment: "Release 0.002.1" },
 { x: "2026-11-13T09:07:03-05:00", y: 100, delta: 0.0, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/1e72e00c8896c6141877582a70741acb24b51895", label: "2026-11-13T09:07:03-05:00", pointBackgroundColor: "gray", comment: "More white box tests" },
-{ x: "2026-11-13T10:24:50-05:00", y: 50, delta: -50.0, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/01afdf2f1199e3d99e313635db8d642ddf7ef427", label: "2026-11-13T10:24:50-05:00", pointBackgroundColor: "red", comment: "Logic tests" },
-{ x: "2026-11-13T17:33:17+00:00", y: 100, delta: 50.0, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/75e9f6def1ff13a3bf0a9af9871d9ad87f4ecc9e", label: "2026-11-13T17:33:17+00:00", pointBackgroundColor: "green", comment: "Release 0.002.2" } ];
+{ x: "2026-11-13T10:24:50-05:00", y: 100, delta: 0.0, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/01afdf2f1199e3d99e313635db8d642ddf7ef427", label: "2026-11-13T10:24:50-05:00", pointBackgroundColor: "gray", comment: "Logic tests" },
+{ x: "2026-11-13T12:16:46-05:00", y: 50, delta: -50.0, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/75e9f6def1ff13a3bf0a9af9871d9ad87f4ecc9e", label: "2026-11-13T12:16:46-05:00", pointBackgroundColor: "red", comment: "Release 0.002.2" },
+{ x: "2026-12-07T22:01:31+00:00", y: 100, delta: 50.0, url: "https://github.com/nigelhorne/Test-Log-Abstraction/commit/07fb402bf2e41f0f1f4b77e245e8914c0bda0554", label: "2026-12-07T22:01:31+00:00", pointBackgroundColor: "green", comment: "Fix tests on slower machines" } ];
 const regressionPoints = linearRegression(dataPoints);
 // Try to register the zoom plugin (handles different UMD builds)
 (function registerZoomPlugin(){
@@ -770,10 +771,100 @@ document.addEventListener("DOMContentLoaded", function () {
 </thead>
 <tbody>
 
-<tr class="cpan-fail"><td>2026-11-13T17:30:00Z</td><td>linux</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
-				<td><a href="https://www.cpantesters.org/cpan/report/e2aa5248-df87-11f1-b3a7-911655633f4e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T13:20:00Z</td><td>linux</td><td>5.24.4</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/26edd6c2-e02e-11f1-b39e-d35fcbd128c9" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-17T14:52:00Z</td><td>linux</td><td>5.24.4</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/86510408-e296-11f1-82d5-981ef5982013" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T13:21:00Z</td><td>linux</td><td>5.20.3</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/561941fc-e02e-11f1-9b9e-88819ce8fbdb" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T13:22:00Z</td><td>linux</td><td>5.10.1</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7dc46e66-e02e-11f1-9be4-f0ffbe84e2ef" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-12-05T03:18:00Z</td><td>linux</td><td>5.26.3</td><td>Torsten Raudssus</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/8073e54c-f05a-11f1-991a-a1cfa165ee6c" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:41:00Z</td><td>dragonfly</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/7bfd31d0-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
 <tr class="cpan-fail"><td>2026-11-13T17:30:00Z</td><td>midnightbsd</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
 				<td><a href="https://www.cpantesters.org/cpan/report/e84f3998-df87-11f1-b3a7-911655633f4e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:30:00Z</td><td>linux</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/e2aa5248-df87-11f1-b3a7-911655633f4e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-15T05:20:00Z</td><td>solaris</td><td>5.26.0</td><td>Chris Williams (BINGOS)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/4a38b56c-e0b4-11f1-a3bc-a055f9c4ba34" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T16:52:00Z</td><td>linux</td><td>5.24.4</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bbc08386-e04b-11f1-b59f-b4d65dce2b46" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T13:22:00Z</td><td>linux</td><td>5.18.1</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6352f99e-e02e-11f1-8b8c-8b4c5e4add5f" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T13:20:00Z</td><td>linux</td><td>5.24.1</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/3afa33c2-e02e-11f1-9612-8501c686457e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T23:16:00Z</td><td>linux</td><td>5.24.4</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/702bb39c-e081-11f1-b668-5f336e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-14T01:36:00Z</td><td>linux</td><td>5.44.0</td><td>gregor herrmann</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c327c86c-dfcb-11f1-9f35-8f25278de299" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-21T13:39:00Z</td><td>freebsd</td><td>5.40.5</td><td>David Cantrell (DCANTRELL)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/f77a197c-e5b0-11f1-aaaf-ad084af8c707" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-16T18:50:00Z</td><td>solaris</td><td>5.42.2</td><td>Nigel Horne</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/9ae4ea7c-e1ee-11f1-8928-fb9abd050325" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-22T20:57:00Z</td><td>openbsd</td><td>5.42.2</td><td>Nigel Horne</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/43b71a7c-e6b7-11f1-a7b6-bfb40499b8c1" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-25T17:36:00Z</td><td>linux</td><td>5.22.4</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c265a78a-e8f6-11f1-a288-de4dd865f5cc" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T08:09:00Z</td><td>linux</td><td>5.14.4</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/bca1eec8-e002-11f1-90f7-17136e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:41:00Z</td><td>linux</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/70be46f6-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:41:00Z</td><td>linux</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/8038f8f6-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-21T13:52:00Z</td><td>freebsd</td><td>5.42.0</td><td>David Cantrell (DCANTRELL)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/d767eb94-e5b2-11f1-82ba-d09ac184e30e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:40:00Z</td><td>openbsd</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/4e8f20aa-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:40:00Z</td><td>MSWin32</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/49979a32-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T17:06:00Z</td><td>linux</td><td>5.18.1</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/be1e2d70-e04d-11f1-87c7-aabf14f2b12f" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-13T23:28:00Z</td><td>linux</td><td>5.18.0</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/fbeca4cc-dfb9-11f1-9930-c9dea6aa5aee" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T08:09:00Z</td><td>linux</td><td>5.12.5</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/c1e646d6-e002-11f1-90f7-17136e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-12-02T14:24:00Z</td><td>linux</td><td>5.22.4</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/1208613c-ee5c-11f1-99f1-d2550bfb8a40" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-21T13:38:00Z</td><td>freebsd</td><td>5.44.0</td><td>David Cantrell (DCANTRELL)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/db7f1696-e5b0-11f1-96de-834dc7ba7173" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T09:52:00Z</td><td>linux</td><td>5.20.3</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/2aa56dd8-e011-11f1-b3c6-57276e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T13:22:00Z</td><td>linux</td><td>5.16.1</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/75eafc46-e02e-11f1-a381-ff7bcddf8de7" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-12-06T14:39:00Z</td><td>freebsd</td><td>5.40.4</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/de6301e6-f182-11f1-8894-6a2a6e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:41:00Z</td><td>solaris</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/76393c8a-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-14T08:21:00Z</td><td>freebsd</td><td>5.42.3</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/54c8f57e-e004-11f1-873c-52df6d8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-20T22:13:00Z</td><td>linux</td><td>5.22.0</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/aed0729c-e52f-11f1-86a2-9b64ae6fab47" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-21T13:52:00Z</td><td>freebsd</td><td>5.42.2</td><td>David Cantrell (DCANTRELL)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/d84ec4a6-e5b2-11f1-8513-b5a21455e6f9" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T13:21:00Z</td><td>linux</td><td>5.20.3</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/4920d4ce-e02e-11f1-be54-df383a3f61d7" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:40:00Z</td><td>freebsd</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/5b5d5270-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:40:00Z</td><td>darwinish</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/5f9d153c-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-17T15:00:00Z</td><td>linux</td><td>5.24.2</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/a9c64906-e297-11f1-9ee4-83082dedbff3" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-13T17:41:00Z</td><td>netbsd</td><td>5.26.3</td><td>Chad 'Exodist' Granum</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/6b0eb7a4-df89-11f1-97c3-8edcdf5ce85e" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-20T23:37:00Z</td><td>linux</td><td>5.12.5</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/60de4ee0-e53b-11f1-b049-ad5f7186f16c" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-17T14:43:00Z</td><td>linux</td><td>5.26.3</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/4a9ce3c4-e295-11f1-80a5-a630aec36747" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-fail"><td>2026-11-21T13:55:00Z</td><td>freebsd</td><td>5.45.5</td><td>David Cantrell (DCANTRELL)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/41be8084-e5b3-11f1-8108-98f00e32ff90" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-17T13:45:00Z</td><td>linux</td><td>5.12.5</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/18224bda-e28d-11f1-8b6a-fd3b4e32b38b" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-13T17:43:00Z</td><td>linux</td><td>5.18.4</td><td>Slaven Rezi&#x107;</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/b58b0364-df89-11f1-b276-08376e8775ea" target="_blank">View</a></td><td></td></tr>
+<tr class="cpan-na"><td>2026-11-14T16:55:00Z</td><td>linux</td><td>5.22.3</td><td>Andreas J. K&ouml;nig (ANDK)</td><td></td>
+				<td><a href="https://www.cpantesters.org/cpan/report/2ff18264-e04c-11f1-a581-a5293763d58b" target="_blank">View</a></td><td></td></tr>
 </tbody></table>
 <h2>Mutation Report</h2>
 <h3>Mutation Summary</h3>
@@ -821,7 +912,7 @@ Tests execute 100.00% of the code. No mutation data available yet — trigger th
 </div>
 <footer>
 	<p>Project: <a href="https://github.com/nigelhorne/Test-Log-Abstraction">Test-Log-Abstraction</a></p>
-	<p><em>Last updated: 2026-11-13 17:32:22 - <a href="https://github.com/nigelhorne/Test-Log-Abstraction/commit/75e9f6def1ff13a3bf0a9af9871d9ad87f4ecc9e">commit <code>75e9f6d</code></a></em></p>
+	<p><em>Last updated: 2026-12-07 22:00:40 - <a href="https://github.com/nigelhorne/Test-Log-Abstraction/commit/07fb402bf2e41f0f1f4b77e245e8914c0bda0554">commit <code>07fb402</code></a></em></p>
 	<p style="float: right; font-size: 0.85em; color: #999;">Powered by <a href="https://metacpan.org/dist/App-Test-Generator">App::Test::Generator 0.46</a></p>
 </footer>
 </body>
