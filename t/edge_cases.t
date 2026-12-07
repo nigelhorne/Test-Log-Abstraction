@@ -36,7 +36,10 @@ Readonly::Scalar my $HUGE => 10_000_000;	# characters in one message
 Readonly::Scalar my $MANY => 100_000;	# messages, arguments or list items
 Readonly::Scalar my $MAX_LISTED => 20;	# entries a failing assertion lists
 Readonly::Scalar my $MAX_REASON => 200;	# characters kept from a validator's error
-Readonly::Scalar my $BUDGET => 5;	# seconds any single hostile call may take
+Readonly::Scalar my $BUDGET => 120;	# seconds before a hostile call is taken to hang
+Readonly::Scalar my $SCALE => 10;	# the large input is this many times the small one
+Readonly::Scalar my $MAX_GROWTH => 30;	# linear work grows by about $SCALE, quadratic by $SCALE ** 2
+Readonly::Scalar my $TOO_QUICK => 1;	# seconds; a large run faster than this passes untimed
 Readonly::Scalar my $RANDOM_BYTES => 256;
 Readonly::Scalar my $FD_SPARE => 32;	# descriptors left free above those already open
 Readonly::Scalar my $BIG_NUMBER => 1e30;	# finite, but too big for any integer format
@@ -103,20 +106,46 @@ sub failing {
 	return ($result, $out);
 }
 
-# Run code under a time limit, so a pathological input cannot hang the file
+# Run code under a time limit, so a pathological input cannot hang the file.
+# The limit is generous: it catches hangs, not slowness, which depends on the
+# machine; grows_linearly() catches slowness.  The logger catches any die
+# while rendering, the alarm's included, so a flag records that it went off
 sub within_budget {
 	my ($name, $code) = @_;
 
 	my $started = Time::HiRes::time();
+	my $fired = 0;
 	my $ok = eval {
-		local $SIG{'ALRM'} = sub { die "budget exceeded\n" };
+		local $SIG{'ALRM'} = sub { $fired = 1; die "budget exceeded\n" };
 		alarm($BUDGET);
 		$code->();
 		alarm(0);
 		1;
 	};
 	alarm(0);
-	ok($ok, sprintf('%s: finished in %.2fs', $name, Time::HiRes::time() - $started)) or diag($@);
+	ok($ok && !$fired, sprintf('%s: finished in %.2fs', $name, Time::HiRes::time() - $started)) or diag($fired ? "budget exceeded\n" : $@);
+	return;
+}
+
+# Check that the time $code->($size) takes grows linearly with $size.  A
+# fixed time limit fails on a slow machine (OpenBSD took over 5 seconds for
+# what takes 0.4 here) and passes a quadratic bug on a fast one; the ratio
+# between two sizes does neither.  The large run goes last, so the caller
+# can check what it left behind.  A large run under $TOO_QUICK passes
+# whatever the ratio: timings that short are mostly noise
+sub grows_linearly {
+	my ($name, $size, $code) = @_;
+
+	my $small = int($size / $SCALE);
+	my %taken;
+	foreach my $n ($small, $size) {
+		my $started = Time::HiRes::time();
+		within_budget("$name ($n)", sub { $code->($n) });
+		$taken{$n} = Time::HiRes::time() - $started;
+	}
+	my $growth = $taken{$size} / ($taken{$small} || 1e-6);
+	ok(($taken{$size} < $TOO_QUICK) || ($growth < $MAX_GROWTH),
+		sprintf('%s: grows linearly (%.2fs for %d, %.2fs for %d)', $name, $taken{$small}, $small, $taken{$size}, $size));
 	return;
 }
 
@@ -185,13 +214,13 @@ subtest 'false and empty values as levels, names and patterns' => sub {
 
 subtest 'enormous values' => sub {
 	my $logger = quiet();
-	within_budget('a 10-million-character message', sub { $logger->info('x' x $HUGE) });
+	grows_linearly('a long message', $HUGE, sub { $logger->clear()->info('x' x $_[0]) });
 	is(length($logger->messages()->[0]->{'message'}), $HUGE, 'stored whole');
 
-	within_budget("$MANY arguments", sub { $logger->clear()->info(('a') x $MANY) });
+	grows_linearly('many arguments', $MANY, sub { $logger->clear()->info(('a') x $_[0]) });
 	is(length($logger->messages()->[0]->{'message'}), $MANY, 'all joined');
 
-	within_budget("$MANY messages", sub { $logger->clear(); $logger->debug($_) foreach 1 .. $MANY });
+	grows_linearly('many messages', $MANY, sub { $logger->clear(); $logger->debug($_) foreach 1 .. $_[0] });
 	is($logger->count(), $MANY, 'all stored');
 	my $out;
 	within_budget('failing assertion over all of them', sub { (undef, $out) = failing(sub { $logger->empty() }) });
@@ -199,7 +228,7 @@ subtest 'enormous values' => sub {
 	is(scalar(@listed), $MAX_LISTED, "only $MAX_LISTED listed");
 	like($out, qr/^#     \.\.\. and \Q@{[ $MANY - $MAX_LISTED ]}\E more$/m, 'the rest summarised');
 
-	within_budget("a diag list of $MANY level names", sub { quiet(diag => [('error') x $MANY]) });
+	grows_linearly('a long diag list of level names', $MANY, sub { quiet(diag => [('error') x $_[0]]) });
 	within_budget('a pattern longer than any message', sub {
 		my ($result) = failing(sub { $logger->like('z' x $HUGE) });
 		ok(!$result, 'no match, no crash');
@@ -1035,21 +1064,27 @@ subtest 'hostile i18n templates and arguments' => sub {
 # 11 seconds for a hash 80,000 deep.  Logging must stay linear
 subtest 'deep nesting is rendered in linear time' => sub {
 	my $logger = quiet();
-	my (%hash, @array);
-	my ($hash_tip, $array_tip) = (\%hash, \@array);
-	foreach (1 .. $DEEP) {
-		$hash_tip = $hash_tip->{'k'} = {};
-		push @{$array_tip}, [];
-		$array_tip = $array_tip->[0];
+
+	# Built for both sizes first, so that only the logging is timed
+	my %nested;
+	foreach my $depth (int($DEEP / $SCALE), $DEEP) {
+		my (%hash, @array);
+		my ($hash_tip, $array_tip) = (\%hash, \@array);
+		foreach (1 .. $depth) {
+			$hash_tip = $hash_tip->{'k'} = {};
+			push @{$array_tip}, [];
+			$array_tip = $array_tip->[0];
+		}
+		$nested{$depth} = { hash => \%hash, array => \@array };
 	}
 
-	within_budget("a hash nested $DEEP deep", sub { $logger->info(\%hash) });
+	grows_linearly('a nested hash', $DEEP, sub { $logger->clear()->info($nested{$_[0]}{'hash'}) });
 	# ok() with eq: a failing is() would print a megabyte
 	ok(first_message($logger) eq ('{k => ' x $DEEP) . '{}' . ('}' x $DEEP), 'rendered exactly');
-	within_budget("an array nested $DEEP deep", sub { $logger->clear()->info('a', \@array) });
+	grows_linearly('a nested array', $DEEP, sub { $logger->clear()->info('a', $nested{$_[0]}{'array'}) });
 	ok(first_message($logger) eq 'a' . ('[' x ($DEEP + 1)) . (']' x ($DEEP + 1)), 'rendered exactly');
-	within_budget("an i18n option nested $DEEP deep", sub { quiet(i18n => { en => \%hash }) });
-	within_budget("a template nested $DEEP deep", sub { quiet(i18n => { en => { k => \%hash } })->i18n('k') });
+	grows_linearly('a nested i18n option', $DEEP, sub { quiet(i18n => { en => $nested{$_[0]}{'hash'} }) });
+	grows_linearly('a nested template', $DEEP, sub { quiet(i18n => { en => { k => $nested{$_[0]}{'hash'} } })->i18n('k') });
 };
 
 subtest 'loggers are freed: no reference cycles' => sub {

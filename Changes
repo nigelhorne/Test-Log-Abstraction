@@ -1,5 +1,10 @@
 Revision history for Test-Log-Abstraction
 
+0.002.3
+	[ Internal ]
+	- t/edge_cases.t and t/regex.t check that hostile inputs take time
+		linear in their size, not a fixed limit, which slow machines exceeded
+
 0.002.2
 	[ Security ]
 	- Printed messages and levels show control characters (except tab and
