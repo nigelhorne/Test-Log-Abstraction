@@ -45,6 +45,7 @@ WriteMakefile(
 		'File::Spec' => 0,
 		'File::Temp' => 0,
 		'JSON::MaybeXS' => 0,
+		'POSIX' => 0,
 		'Test::Builder::Tester' => 0,
 		'Test::Memory::Cycle' => 0,
 		'Test::Permissions' => 0,

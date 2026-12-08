@@ -25,6 +25,7 @@ use Cwd qw(getcwd);
 use File::Spec;
 use File::Temp qw(tempdir);
 use List::Util ();
+use POSIX ();
 use Time::HiRes ();
 use Capture qw(capture_diag run_perl_script);
 
@@ -1244,10 +1245,18 @@ subtest 'no file descriptors left (EMFILE)' => sub {
 	# module itself, not Perl loading something for the first time
 	printed { quiet(diag => 'all', lang => 'fr')->error("caf\x{e9}") };
 
+	# Every read of $! (even $! + 0, and local $!) builds its text, and
+	# Perl switches LC_CTYPE to C to do it, then back.  On FreeBSD, going
+	# back to a UTF-8 locale reads a file, so with no descriptor free Perl
+	# panics (seen with 5.42 and LANG=C.UTF-8).  Already in C, there is
+	# nothing to switch.  This is Perl's need, not the module's
+	my $locale = POSIX::setlocale(POSIX::LC_ALL());
+
 	my (@handles, $errno);
 	{
 		my $in_use = defined($before) ? $before : $FD_SPARE;
 		BSD::Resource::setrlimit($limit, $in_use + $FD_SPARE, $hard) or plan(skip_all => "cannot lower the descriptor limit: $!");
+		POSIX::setlocale(POSIX::LC_ALL(), 'C');
 		while(open(my $fh, '<', File::Spec->devnull())) {
 			push @handles, $fh;
 		}
@@ -1273,6 +1282,8 @@ subtest 'no file descriptors left (EMFILE)' => sub {
 	# Give everything back, then check nothing was kept
 	@handles = ();
 	BSD::Resource::setrlimit($limit, $soft, $hard);
+	POSIX::setlocale(POSIX::LC_ALL(), $locale) if(defined($locale));
+	is(POSIX::setlocale(POSIX::LC_ALL()), $locale, 'the locale is given back too');
 	undef $logger;
 	SKIP: {
 		skip('this system cannot count open descriptors', 1) if(!defined($before));

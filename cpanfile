@@ -30,6 +30,7 @@ on 'test' => sub {
 	requires 'File::Spec';
 	requires 'File::Temp';
 	requires 'JSON::MaybeXS';
+	requires 'POSIX';
 	requires 'Test::Builder::Tester';
 	requires 'Test::Memory::Cycle';
 	requires 'Test::Mockingbird', '0.14';
