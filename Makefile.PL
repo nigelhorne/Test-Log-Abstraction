@@ -66,15 +66,16 @@ WriteMakefile(
 				# and skips that part otherwise
 				recommends => { 'Log::Abstraction' => '0.42' },
 			},
-		},
-		resources => {
+		}, resources => {
 			homepage => 'https://metacpan.org/pod/Test::Log::Abstraction',
 			repository => {
 				type => 'git',
 				url => 'https://github.com/nigelhorne/Test-Log-Abstraction.git',
 				web => 'https://github.com/nigelhorne/Test-Log-Abstraction',
 			}, bugtracker => {
-				web => 'https://github.com/nigelhorne/Test-Log-Abstraction/issues',
+				web => 'https://rt.cpan.org/Public/Dist/Display.html?Name=Test-Log-Abstraction',
+				# web => 'https://github.com/nigelhorne/Test-Log-Abstraction/issues',
+				mailto => 'bug-Test-Log-Abstraction@rt.cpan.org'
 			}
 		},
 	},
