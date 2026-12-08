@@ -1,7 +1,5 @@
 package Test::Log::Abstraction;
 
-=encoding utf8
-
 =head1 NAME
 
 Test::Log::Abstraction - Capture log output in tests and assert on it
@@ -3401,6 +3399,8 @@ L<Log::Abstraction>, L<Test::Builder>, L<Test::Most>
 =head1 AUTHOR
 
 Nigel Horne, C<< <njh at nigelhorne.com> >>
+
+=encoding utf8
 
 =head1 FORMAL SPECIFICATION
 

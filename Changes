@@ -1,6 +1,6 @@
 Revision history for Test-Log-Abstraction
 
-0.002.3
+0.002.3	Mon Dec  7 07:50:05 PM EST 2026
 	[ Bug Fixes ]
 	- The tests no longer fail on slow or heavily loaded machines, nor
 		panic on FreeBSD with Perl 5.42 and a UTF-8 locale
@@ -8,7 +8,7 @@ Revision history for Test-Log-Abstraction
 	- Bug reports go to GitHub issues instead of RT; the repository URL
 		uses https instead of git://
 	- Log::Abstraction 0.42 is recommended for testing
-	[ Internal ]
+	[ Tests ]
 	- t/edge_cases.t and t/regex.t check that hostile inputs take time
 		linear in their size, measured in CPU time, instead of a fixed time
 		limit, which slow machines exceeded
