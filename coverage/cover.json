@@ -4,403 +4,403 @@
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680840.62957,
+         "finish" : 1796691740.08603,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796680802.69398,
-         "version" : "0.002.2"
+         "start" : 1796691698.23401,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680802.81914,
+         "finish" : 1796691698.37994,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1796680802.81904,
-         "version" : "0.002.2"
+         "start" : 1796691698.37985,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680803.09465,
+         "finish" : 1796691698.69527,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/00-load.t",
-         "start" : 1796680803.06125,
-         "version" : "0.002.2"
+         "start" : 1796691698.65835,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680803.54865,
+         "finish" : 1796691699.2078,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/api.t",
-         "start" : 1796680803.5125,
-         "version" : "0.002.2"
+         "start" : 1796691699.16693,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680803.95806,
+         "finish" : 1796691699.6778,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/assert.t",
-         "start" : 1796680803.93748,
-         "version" : "0.002.2"
+         "start" : 1796691699.6546,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680804.38638,
+         "finish" : 1796691700.17387,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/autoload.t",
-         "start" : 1796680804.3602,
-         "version" : "0.002.2"
+         "start" : 1796691700.14358,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680804.81718,
+         "finish" : 1796691700.66648,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/basic.t",
-         "start" : 1796680804.76315,
-         "version" : "0.002.2"
+         "start" : 1796691700.60453,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680809.57116,
+         "finish" : 1796691706.09689,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/data-flow.t",
-         "start" : 1796680805.24847,
-         "version" : "0.002.2"
+         "start" : 1796691701.17399,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680810.07975,
+         "finish" : 1796691706.68917,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/diag.t",
-         "start" : 1796680810.06472,
-         "version" : "0.002.2"
+         "start" : 1796691706.67239,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680811.09818,
+         "finish" : 1796691707.8593,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/domain.t",
-         "start" : 1796680810.4974,
-         "version" : "0.002.2"
+         "start" : 1796691707.1681,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680824.62921,
+         "finish" : 1796691722.17164,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/edge_cases.t",
-         "start" : 1796680811.68916,
-         "version" : "0.002.2"
+         "start" : 1796691708.54161,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : null,
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680816.7087,
+         "finish" : 1796691713.79225,
          "name" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/SE4K5COqah/child.pl",
-         "start" : 1796680816.53979,
+         "run" : "/tmp/qL1tnxUMh6/child.pl",
+         "start" : 1796691713.60157,
          "version" : "unknown"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680827.53501,
+         "finish" : 1796691725.33181,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/function.t",
-         "start" : 1796680825.63506,
-         "version" : "0.002.2"
+         "start" : 1796691723.28866,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680828.37478,
+         "finish" : 1796691726.29321,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/i18n.t",
-         "start" : 1796680828.34123,
-         "version" : "0.002.2"
+         "start" : 1796691726.25153,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680833.01343,
+         "finish" : 1796691731.54015,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/integration.t",
-         "start" : 1796680828.81642,
-         "version" : "0.002.2"
+         "start" : 1796691726.80051,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680829.01587,
+         "finish" : 1796691727.02951,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/uIMDIORUs8/child.pl",
-         "start" : 1796680829.01446,
-         "version" : "0.002.2"
+         "run" : "/tmp/wj4a9IjdE3/child.pl",
+         "start" : 1796691727.02824,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680829.38117,
+         "finish" : 1796691727.44806,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/pZtQUTtMoF/child.pl",
-         "start" : 1796680829.37971,
-         "version" : "0.002.2"
+         "run" : "/tmp/nW5uI6RCV1/child.pl",
+         "start" : 1796691727.44679,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680829.74624,
+         "finish" : 1796691727.86572,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/Qxpk1tqgxw/child.pl",
-         "start" : 1796680829.74477,
-         "version" : "0.002.2"
+         "run" : "/tmp/q9WdrYEVye/child.pl",
+         "start" : 1796691727.86445,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680830.10951,
+         "finish" : 1796691728.281,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/EdVm3qZCj9/child.pl",
-         "start" : 1796680830.10806,
-         "version" : "0.002.2"
+         "run" : "/tmp/WUvMFICxhh/child.pl",
+         "start" : 1796691728.27968,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680830.47696,
+         "finish" : 1796691728.69618,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/6_mmR9c_AT/child.pl",
-         "start" : 1796680830.47549,
-         "version" : "0.002.2"
+         "run" : "/tmp/pC1pdWGVoE/child.pl",
+         "start" : 1796691728.69489,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680830.8396,
+         "finish" : 1796691729.11459,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/OjKiSsURBo/child.pl",
-         "start" : 1796680830.83821,
-         "version" : "0.002.2"
+         "run" : "/tmp/igYI3QSErd/child.pl",
+         "start" : 1796691729.11317,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680831.20678,
+         "finish" : 1796691729.53869,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/0VuLeEQ2ze/child.pl",
-         "start" : 1796680831.20534,
-         "version" : "0.002.2"
+         "run" : "/tmp/lUCh9El28c/child.pl",
+         "start" : 1796691729.53728,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680831.5678,
+         "finish" : 1796691729.95442,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/xS4fyTm3zb/child.pl",
-         "start" : 1796680831.56641,
-         "version" : "0.002.2"
+         "run" : "/tmp/pHvMCk3xTy/child.pl",
+         "start" : 1796691729.95313,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680831.8776,
+         "finish" : 1796691730.30798,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/RMMFs_2Ffa/child.pl",
-         "start" : 1796680831.85775,
-         "version" : "0.002.2"
+         "run" : "/tmp/MxQ7vv_Q6V/child.pl",
+         "start" : 1796691730.28573,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680832.04089,
+         "finish" : 1796691730.49011,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/QNmKxdD5SC/child.pl",
-         "start" : 1796680832.03881,
-         "version" : "0.002.2"
+         "run" : "/tmp/S1n6cutyVn/child.pl",
+         "start" : 1796691730.48781,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680832.21158,
+         "finish" : 1796691730.68431,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/S6CRSbyj_U/child.pl",
-         "start" : 1796680832.19371,
-         "version" : "0.002.2"
+         "run" : "/tmp/ufCu7s3IU1/child.pl",
+         "start" : 1796691730.66437,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680832.3972,
+         "finish" : 1796691730.89295,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
-         "run" : "/tmp/f7Q7ij0XfC/child.pl",
-         "start" : 1796680832.37042,
-         "version" : "0.002.2"
+         "run" : "/tmp/LrtWU0zeI7/child.pl",
+         "start" : 1796691730.86292,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680833.56866,
+         "finish" : 1796691732.18939,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/locales.t",
-         "start" : 1796680833.5187,
-         "version" : "0.002.2"
+         "start" : 1796691732.12604,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680835.11404,
+         "finish" : 1796691733.80946,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/logic.t",
-         "start" : 1796680833.9975,
-         "version" : "0.002.2"
+         "start" : 1796691732.67799,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680835.87261,
+         "finish" : 1796691734.67965,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/path.t",
-         "start" : 1796680835.69683,
-         "version" : "0.002.2"
+         "start" : 1796691734.48772,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680836.52442,
+         "finish" : 1796691735.42509,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/performance.t",
-         "start" : 1796680836.42585,
-         "version" : "0.002.2"
+         "start" : 1796691735.32286,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680837.44574,
+         "finish" : 1796691736.42046,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/regex.t",
-         "start" : 1796680836.92645,
-         "version" : "0.002.2"
+         "start" : 1796691735.88469,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680837.89041,
+         "finish" : 1796691736.93958,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/render.t",
-         "start" : 1796680837.87721,
-         "version" : "0.002.2"
+         "start" : 1796691736.92286,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680838.57345,
+         "finish" : 1796691737.71934,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/transaction.t",
-         "start" : 1796680838.31401,
-         "version" : "0.002.2"
+         "start" : 1796691737.42776,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680839.51362,
+         "finish" : 1796691738.79228,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/transition.t",
-         "start" : 1796680839.08089,
-         "version" : "0.002.2"
+         "start" : 1796691738.30795,
+         "version" : "0.002.3"
       },
       {
          "OS" : "linux",
          "abstract" : "Capture log output in tests and assert on it",
          "dir" : "/home/runner/work/Test-Log-Abstraction/Test-Log-Abstraction",
-         "finish" : 1796680840.31413,
+         "finish" : 1796691739.72271,
          "name" : "Test-Log-Abstraction",
          "perl" : "5.40.5",
          "run" : "t/unit.t",
-         "start" : 1796680840.04156,
-         "version" : "0.002.2"
+         "start" : 1796691739.40714,
+         "version" : "0.002.3"
       }
    ],
    "summary" : {
-      "/tmp/RMMFs_2Ffa/child.pl" : {},
-      "/tmp/SE4K5COqah/child.pl" : {},
-      "/tmp/uIMDIORUs8/child.pl" : {},
+      "/tmp/MxQ7vv_Q6V/child.pl" : {},
+      "/tmp/qL1tnxUMh6/child.pl" : {},
+      "/tmp/wj4a9IjdE3/child.pl" : {},
       "Total" : {
          "branch" : {
             "covered" : 222,
